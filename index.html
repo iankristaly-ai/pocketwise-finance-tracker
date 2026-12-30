@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#101827" />
+  <title>PocketWise | Personal Finance</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#0b1220;--panel:#121d2e;--panel2:#172438;--line:#26364c;--text:#eef4fc;--muted:#91a2b8;--green:#42d6a0;--red:#ff7185;--blue:#7ba9ff;--yellow:#f7c66b;--radius:18px}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#172b40 0,transparent 42%),var(--bg);color:var(--text);font-family:"DM Sans",sans-serif;min-height:100vh}
+    button,input,select{font:inherit}button{cursor:pointer}.app{max-width:1200px;margin:auto;padding:28px 24px 60px}
+    header{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px;gap:16px}.brand{display:flex;align-items:center;gap:12px}.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#49e0aa,#4c9bff);display:grid;place-items:center;color:#071a20;font-weight:900;font-size:22px}.brand h1{font:800 20px Manrope;margin:0;letter-spacing:-.6px}.brand p{margin:2px 0 0;color:var(--muted);font-size:12px}.header-right{display:flex;align-items:center;gap:10px}.month{background:var(--panel);border:1px solid var(--line);padding:10px 13px;border-radius:12px;color:var(--text)}
+    .welcome{margin-bottom:22px}.eyebrow{color:var(--green);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px}.welcome h2{font:800 clamp(25px,4vw,34px) Manrope;margin:7px 0 5px;letter-spacing:-1px}.welcome p{color:var(--muted);margin:0;font-size:14px}
+    .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}.card{background:linear-gradient(145deg,rgba(23,36,56,.96),rgba(17,28,44,.96));border:1px solid var(--line);border-radius:var(--radius);padding:20px;min-width:0}.stat{grid-column:span 3;min-height:140px}.stat-top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:13px}.stat-icon{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:#20354b;font-size:17px}.stat-value{font:800 clamp(22px,3vw,29px) Manrope;margin:17px 0 5px;letter-spacing:-.8px}.stat-note{font-size:12px;color:var(--muted)}.positive{color:var(--green)}.negative{color:var(--red)}
+    .wide{grid-column:span 8}.side{grid-column:span 4}.half{grid-column:span 6}.card-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:18px}.card-head h3{font:700 15px Manrope;margin:0}.subtle{color:var(--muted);font-size:12px}.chart{height:190px;display:flex;align-items:end;gap:12px;padding:8px 4px 0;border-bottom:1px solid var(--line)}.bar-group{height:100%;flex:1;display:flex;flex-direction:column;justify-content:end;align-items:center;gap:8px;min-width:0}.bars{height:155px;width:100%;display:flex;align-items:end;justify-content:center;gap:5px}.bar{width:min(22px,38%);border-radius:7px 7px 2px 2px;min-height:3px}.bar.income{background:linear-gradient(#55dfad,#238b75)}.bar.expense{background:linear-gradient(#ff8c9d,#bd536b)}.bar-label{font-size:10px;color:var(--muted)}.legend{display:flex;gap:16px;margin-top:14px;color:var(--muted);font-size:11px}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:6px}.progress-row{margin:16px 0}.progress-info{display:flex;justify-content:space-between;font-size:12px;margin-bottom:8px}.track{height:7px;border-radius:20px;background:#26364c;overflow:hidden}.fill{height:100%;border-radius:20px;background:linear-gradient(90deg,#48d6a1,#5aa9ff)}.category-dot{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:8px}
+    .btn{border:0;border-radius:11px;padding:10px 14px;font-weight:700;font-size:12px;background:var(--green);color:#08251d}.btn.secondary{background:#203149;color:var(--text);border:1px solid var(--line)}.btn.danger{background:#482936;color:#ff9bab}.transactions{width:100%;border-collapse:collapse}.transactions th{text-align:left;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:1px;font-weight:600;padding:0 8px 12px}.transactions td{padding:12px 8px;border-top:1px solid rgba(38,54,76,.75);font-size:12px}.transactions td:last-child,.transactions th:last-child{text-align:right}.tx-name{font-weight:600}.tx-meta{color:var(--muted);font-size:10px;margin-top:3px}.amount-in{color:var(--green);font-weight:700}.amount-out{color:var(--text);font-weight:700}.delete{background:none;border:0;color:#71839b;font-size:16px;padding:4px 7px}.delete:hover{color:var(--red)}
+    .empty{text-align:center;padding:28px;color:var(--muted);font-size:13px}.modal-backdrop{position:fixed;inset:0;background:#030812bd;display:none;place-items:center;padding:18px;z-index:5}.modal-backdrop.show{display:grid}.modal{width:min(440px,100%);background:#142136;border:1px solid var(--line);border-radius:20px;padding:23px;box-shadow:0 25px 80px #0008}.modal h3{font:800 20px Manrope;margin:0 0 18px}.field{margin:13px 0}.field label{display:block;color:var(--muted);font-size:11px;margin-bottom:7px}.field input,.field select{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:#0d1727;color:var(--text);outline:none}.field input:focus,.field select:focus{border-color:var(--green)}.modal-actions{display:flex;justify-content:end;gap:9px;margin-top:20px}.notice{color:var(--muted);font-size:11px;line-height:1.5;margin-top:16px}
+    footer{text-align:center;color:#71839b;font-size:11px;margin-top:28px}
+    @media(max-width:850px){.stat{grid-column:span 6}.wide,.side{grid-column:span 12}.half{grid-column:span 12}}
+    @media(max-width:520px){.app{padding:18px 14px 40px}header{align-items:flex-start}.brand p{display:none}.month{font-size:11px;padding:9px}.header-right .btn{padding:9px}.stat{grid-column:span 6;padding:15px;min-height:125px}.stat-value{font-size:21px}.card{padding:16px}.transactions th:nth-child(3),.transactions td:nth-child(3){display:none}.chart{gap:5px}}
+  </style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="brand"><div class="logo">P</div><div><h1>PocketWise</h1><p>Your money, in perspective.</p></div></div>
+    <div class="header-right"><input class="month" id="monthPicker" type="month" aria-label="Choose month"><button class="btn" id="addTop">＋ Add transaction</button></div>
+  </header>
+  <section class="welcome"><div class="eyebrow">Personal finance overview</div><h2>Good money habits start here.</h2><p>A simple snapshot of what comes in, what goes out, and what stays with you.</p></section>
+  <main class="grid">
+    <section class="card stat"><div class="stat-top">Total balance <span class="stat-icon">◈</span></div><div class="stat-value" id="balance">$0.00</div><div class="stat-note">All-time income minus expenses</div></section>
+    <section class="card stat"><div class="stat-top">Income <span class="stat-icon">↗</span></div><div class="stat-value positive" id="income">$0.00</div><div class="stat-note">Selected month</div></section>
+    <section class="card stat"><div class="stat-top">Expenses <span class="stat-icon">↘</span></div><div class="stat-value" id="expenses">$0.00</div><div class="stat-note">Selected month</div></section>
+    <section class="card stat"><div class="stat-top">Savings rate <span class="stat-icon">％</span></div><div class="stat-value" id="savings">0%</div><div class="stat-note">Income left after expenses</div></section>
+    <section class="card wide"><div class="card-head"><div><h3>Cash flow</h3><div class="subtle">Income vs. expenses, last 6 months</div></div><span class="subtle">USD</span></div><div class="chart" id="cashChart"></div><div class="legend"><span><i class="dot" style="background:#42d6a0"></i>Income</span><span><i class="dot" style="background:#ff7185"></i>Expenses</span></div></section>
+    <section class="card side"><div class="card-head"><h3>Spending by category</h3><span class="subtle">This month</span></div><div id="categoryList"></div></section>
+    <section class="card half"><div class="card-head"><h3>Recent transactions</h3><button class="btn secondary" id="addInline">＋ Add new</button></div><div id="transactionArea"></div></section>
+    <section class="card half"><div class="card-head"><h3>Monthly budget</h3><span class="subtle">Set your spending limit</span></div><div class="field"><label for="budgetInput">Monthly expense budget (USD)</label><input id="budgetInput" type="number" min="0" step="1" placeholder="e.g. 1500"></div><div class="progress-info"><span id="budgetCaption">No budget set</span><strong id="budgetPercent">0%</strong></div><div class="track"><div class="fill" id="budgetFill" style="width:0%"></div></div><p class="notice">Your data is saved in this browser on this device. It is not uploaded to a server.</p></section>
+  </main>
+  <footer>Made with care · PocketWise is a personal learning project · Your data stays in your browser</footer>
+</div>
+<div class="modal-backdrop" id="modal">
+  <form class="modal" id="transactionForm">
+    <h3>Add a transaction</h3>
+    <div class="field"><label for="txTitle">Description</label><input id="txTitle" required maxlength="50" placeholder="e.g. Groceries"></div>
+    <div class="field"><label for="txAmount">Amount (USD)</label><input id="txAmount" required type="number" min="0.01" step="0.01" placeholder="0.00"></div>
+    <div class="field"><label for="txType">Type</label><select id="txType"><option value="expense">Expense</option><option value="income">Income</option></select></div>
+    <div class="field"><label for="txCategory">Category</label><select id="txCategory"><option>Food</option><option>Transport</option><option>Shopping</option><option>Bills</option><option>Entertainment</option><option>Health</option><option>Salary</option><option>Other</option></select></div>
+    <div class="field"><label for="txDate">Date</label><input id="txDate" type="date" required></div>
+    <div class="modal-actions"><button type="button" class="btn secondary" id="cancelModal">Cancel</button><button class="btn" type="submit">Save transaction</button></div>
+  </form>
+</div>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const today = new Date();
+  const monthString = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`;
+  const dateString = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+  const money = n => new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(n);
+  const colors = {Food:'#f7c66b',Transport:'#7ba9ff',Shopping:'#d59cff',Bills:'#ff8b9b',Entertainment:'#53d7c2',Health:'#89c58b',Salary:'#42d6a0',Other:'#91a2b8'};
+  let transactions = JSON.parse(localStorage.getItem('pocketwise-transactions') || '[]');
+  let budget = Number(localStorage.getItem('pocketwise-budget') || 0);
+  $('monthPicker').value = monthString(today);
+  $('txDate').value = dateString(today);
+  $('budgetInput').value = budget || '';
+  function save(){localStorage.setItem('pocketwise-transactions',JSON.stringify(transactions));}
+  function selected(){return $('monthPicker').value;}
+  function monthTx(m){return transactions.filter(t=>t.date.slice(0,7)===m);}
+  function totals(list){return list.reduce((a,t)=>{a[t.type]+=t.amount;return a;},{income:0,expense:0});}
+  function render(){
+    const all=totals(transactions), current=totals(monthTx(selected()));
+    $('balance').textContent=money(all.income-all.expense);
+    $('income').textContent=money(current.income);
+    $('expenses').textContent=money(current.expense);
+    $('savings').textContent=(current.income ? Math.round((current.income-current.expense)/current.income*100) : 0)+'%';
+    renderChart(); renderCategories(); renderTransactions(); renderBudget(current.expense);
+  }
+  function renderChart(){
+    const months=[];
+    for(let i=5;i>=0;i--){const d=new Date(today.getFullYear(),today.getMonth()-i,1);months.push({key:monthString(d),label:d.toLocaleDateString('en-US',{month:'short'})});}
+    const values=months.map(m=>({ ...m,...totals(monthTx(m.key)) }));
+    const max=Math.max(1,...values.flatMap(v=>[v.income,v.expense]));
+    $('cashChart').innerHTML=values.map(v=>`<div class="bar-group"><div class="bars"><div class="bar income" title="Income ${money(v.income)}" style="height:${Math.max(v.income?3:0,v.income/max*100)}%"></div><div class="bar expense" title="Expenses ${money(v.expense)}" style="height:${Math.max(v.expense?3:0,v.expense/max*100)}%"></div></div><span class="bar-label">${v.label}</span></div>`).join('');
+  }
+  function renderCategories(){
+    const expenses=monthTx(selected()).filter(t=>t.type==='expense');
+    const sums={}; expenses.forEach(t=>sums[t.category]=(sums[t.category]||0)+t.amount);
+    const entries=Object.entries(sums).sort((a,b)=>b[1]-a[1]);
+    if(!entries.length){$('categoryList').innerHTML='<div class="empty">No spending recorded for this month yet.</div>';return;}
+    const total=expenses.reduce((s,t)=>s+t.amount,0);
+    $('categoryList').innerHTML=entries.map(([name,value])=>`<div class="progress-row"><div class="progress-info"><span><i class="category-dot" style="background:${colors[name]||colors.Other}"></i>${name}</span><strong>${money(value)}</strong></div><div class="track"><div class="fill" style="width:${value/total*100}%;background:${colors[name]||colors.Other}"></div></div></div>`).join('');
+  }
+  function renderTransactions(){
+    const list=monthTx(selected()).slice().sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id).slice(0,8);
+    if(!list.length){$('transactionArea').innerHTML='<div class="empty">No transactions yet.<br>Tap “Add transaction” to get started.</div>';return;}
+    $('transactionArea').innerHTML=`<table class="transactions"><thead><tr><th>Transaction</th><th>Date</th><th>Amount</th><th></th></tr></thead><tbody>${list.map(t=>`<tr><td><div class="tx-name">${escapeHtml(t.title)}</div><div class="tx-meta">${escapeHtml(t.category)}</div></td><td class="subtle">${t.date.slice(5)}</td><td class="${t.type==='income'?'amount-in':'amount-out'}">${t.type==='income'?'+':'−'}${money(t.amount)}</td><td><button class="delete" data-delete="${t.id}" aria-label="Delete ${escapeHtml(t.title)}">×</button></td></tr>`).join('')}</tbody></table>`;
+    document.querySelectorAll('[data-delete]').forEach(b=>b.addEventListener('click',()=>{transactions=transactions.filter(t=>t.id!==Number(b.dataset.delete));save();render();}));
+  }
+  function renderBudget(spent){
+    const pct=budget>0?Math.min(100,spent/budget*100):0;
+    $('budgetCaption').textContent=budget>0?`${money(spent)} spent of ${money(budget)}`:'No budget set';
+    $('budgetPercent').textContent=budget>0?`${Math.round(spent/budget*100)}%`:'0%';
+    $('budgetFill').style.width=pct+'%';
+    $('budgetFill').style.background=spent>budget?'linear-gradient(90deg,#ff7185,#ff9a75)':'linear-gradient(90deg,#48d6a1,#5aa9ff)';
+  }
+  function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+  function openModal(){$('modal').classList.add('show');$('txTitle').focus();}
+  function closeModal(){$('modal').classList.remove('show');}
+  $('addTop').addEventListener('click',openModal);$('addInline').addEventListener('click',openModal);$('cancelModal').addEventListener('click',closeModal);
+  $('modal').addEventListener('click',e=>{if(e.target===$('modal'))closeModal();});
+  $('monthPicker').addEventListener('change',render);
+  $('budgetInput').addEventListener('change',()=>{budget=Math.max(0,Number($('budgetInput').value)||0);localStorage.setItem('pocketwise-budget',String(budget));render();});
+  $('transactionForm').addEventListener('submit',e=>{
+    e.preventDefault();
+    const amount=Number($('txAmount').value);
+    if(!Number.isFinite(amount)||amount<=0)return;
+    transactions.push({id:Date.now(),title:$('txTitle').value.trim(),amount,type:$('txType').value,category:$('txCategory').value,date:$('txDate').value});
+    save();$('transactionForm').reset();$('txDate').value=dateString(today);closeModal();render();
+  });
+  render();
+})();
+</script>
+</body>
+</html>
